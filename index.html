@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap"
+      rel="stylesheet"
+    />
+    <title>Simple To Do List</title>
+    <style>
+      *,
+      body {
+        margin: 0;
+        padding: 0;
+        font-family: "poppins";
+      }
+      section {
+        width: 100%;
+        height: 100vh;
+        background-color: #e74c3c;
+      }
+      .container {
+        height: 100%;
+        width: 100%;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+      }
+      .content {
+        padding: 10px;
+        border-radius: 5px;
+        background-color: #ecf0f1;
+        box-shadow: 5px 6px 21px 2px rgba(0, 0, 0, 0.37);
+        -webkit-box-shadow: 5px 6px 21px 2px rgba(0, 0, 0, 0.37);
+        -moz-box-shadow: 5px 6px 21px 2px rgba(0, 0, 0, 0.37);
+      }
+      input {
+        border: 1px solid white;
+        border-radius: 5px;
+        outline: none;
+        padding: 15px 10px;
+        font-size: 15px;
+        width: 250px;
+      }
+      input:focus {
+        border: 1px solid #3498db;
+      }
+      .cities {
+        display: flex;
+        flex-direction: row;
+      }
+      .poppins-regular {
+        font-family: "Poppins", sans-serif;
+        font-weight: 400;
+        font-style: normal;
+      }
+    </style>
+  </head>
+  <body>
+    <section>
+      <div class="container">
+        <div class="content">
+          <form name="input-form">
+            <input
+              type="text"
+              name="input-city"
+              placeholder="add new city"
+              id="input-city"
+            />
+          </form>
+          <!-- <button class="sortir">sort</button> -->
+          <p class="cities" id="cities"></p>
+        </div>
+      </div>
+    </section>
+    <script>
+      let city = document.getElementById("cities");
+      const sortir = document.querySelector(".sortir");
+      const cities = ["workout", "coding", "study", "clean"];
+      const display = (par) => {
+        par.innerText = cities.sort().reduce((accumulator, currentValue) => {
+          return accumulator + "\n" + currentValue;
+        }, " ");
+      };
+
+      display(city);
+
+      document.forms["input-form"].onsubmit = (event) => {
+        event.preventDefault();
+
+        const input = document.forms["input-form"]["input-city"];
+        cities.push(input.value);
+        if (cities.length >= 10) {
+          alert("list is full");
+        }
+        display(city);
+
+        document.forms["input-form"].reset();
+
+        /*city.innerText = cities.reduce((accumulator, currentValue) => {
+          return accumulator + "\n" + currentValue;
+        }, " ");*/
+      };
+    </script>
+  </body>
+</html>
